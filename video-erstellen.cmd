@@ -1,0 +1,15 @@
+@echo off
+powershell -NoProfile -ExecutionPolicy Bypass -Command "Get-Process Discord,'WhatsApp.Root' -ErrorAction SilentlyContinue | ForEach-Object { $_.CloseMainWindow() | Out-Null }"
+timeout /t 3 /nobreak >NUL
+powershell -NoProfile -ExecutionPolicy Bypass -Command "Get-Process Discord,'WhatsApp.Root' -ErrorAction SilentlyContinue | Stop-Process -Force"
+
+start "" "https://www.notion.so/luishuber/Infinite-Content-Engine-d25580819faf458d8e3c17800dda0dad?source=copy_link"
+
+timeout /t 2 /nobreak >NUL
+
+start "" "https://studio.youtube.com/"
+
+timeout /t 2 /nobreak >NUL
+
+tasklist /FI "IMAGENAME eq CapCut.exe" 2>NUL | find /I "CapCut.exe" >NUL
+if errorlevel 1 start "" "C:\Users\x\AppData\Local\CapCut\Apps\CapCut.exe"
